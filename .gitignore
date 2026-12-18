@@ -1,0 +1,18 @@
+# Derleme ciktilari
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+*.exe
+
+# IDE'nin makineye ozel dosyalari
+.settings/language.settings.xml
+*.launch
+.metadata/
