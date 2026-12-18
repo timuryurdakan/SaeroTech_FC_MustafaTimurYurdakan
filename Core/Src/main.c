@@ -169,6 +169,15 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+/* printf ciktisini USART2'ye yonlendirir (syscalls.c'deki zayif
+ * _write'in yerine gecer). Yalnizca telemetri gorevi printf kullanir,
+ * bu yuzden UART'a iki gorev ayni anda yazmaz. */
+int _write(int file, char *ptr, int len)
+{
+  (void)file;
+  HAL_UART_Transmit(&huart2, (uint8_t *)ptr, (uint16_t)len, 100);
+  return len;
+}
 
 /* USER CODE END 4 */
 
